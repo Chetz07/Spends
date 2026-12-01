@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spends">
+<meta name="theme-color" content="#0b1220">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Spends</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#121b2e;--panel2:#18233a;--line:#24314d;--text:#e8edf7;--muted:#8a97b2;
+  --accent:#5eead4;--accent2:#60a5fa;--warn:#fbbf24;--bad:#f87171;--good:#34d399;
+  --r:16px;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Segoe UI,Roboto,sans-serif}
+body{padding-top:var(--safe-t);padding-bottom:calc(72px + var(--safe-b));min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+header h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.status{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;width:34px;height:34px;font-size:16px;display:grid;place-items:center}
+main{padding:6px 14px 20px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0}
+.card h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mid{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--panel2);border-radius:12px;padding:10px 12px}
+.stat .l{font-size:11.5px;color:var(--muted)}.stat .v{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.pill.good{color:var(--good);border-color:#1f5c48}.pill.warn{color:var(--warn);border-color:#6b5317}.pill.bad{color:var(--bad);border-color:#6b2a2a}
+.hbar{margin:9px 0}.hbar .row{font-size:14px}.hbar .bar{height:7px}
+.vbars{display:flex;align-items:flex-end;gap:3px;height:130px;padding-top:8px}
+.vbars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vbars .c i{display:block;width:100%;background:var(--accent2);border-radius:4px 4px 1px 1px;min-height:2px}
+.vbars .c.hi i{background:var(--accent)}
+.vbars .c span{font-size:9.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13px}
+.chip.on{background:var(--accent);color:#04201b;border-color:var(--accent);font-weight:600}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}
+.tx .dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
+.tx .m{flex:1;min-width:0}.tx .m b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .a{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.tx.review{background:rgba(251,191,36,.07);border-radius:10px;padding-left:8px}
+.dayh{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:16px 4px 2px;text-transform:uppercase;letter-spacing:.05em}
+.insight{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.insight:last-child{border:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,18,32,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + var(--safe-b));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0}
+nav button b{font-size:20px;font-weight:400}
+nav button.on{color:var(--accent)}
+.fab{position:fixed;right:18px;bottom:calc(82px + var(--safe-b));width:56px;height:56px;border-radius:18px;background:var(--accent);color:#04201b;border:0;font-size:30px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:6}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;font-size:16px;margin:4px 0 10px}
+label{font-size:12.5px;color:var(--muted)}
+.btn{background:var(--accent);color:#04201b;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:650;width:100%}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid #6b2a2a}
+.btnrow{display:flex;gap:8px;margin-top:6px}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:none;align-items:flex-end}
+.sheetbg.on{display:flex}
+.sheet{background:var(--panel);width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + var(--safe-b));border-top:1px solid var(--line)}
+.sheet h3{margin:0 0 12px;font-size:19px}
+.raw{font-size:12.5px;color:var(--muted);background:var(--panel2);padding:10px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + var(--safe-b));background:#1f2b45;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.rule{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.x{background:none;border:0;color:var(--muted);font-size:18px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 12px}
+.check input{width:auto;margin:0}
+details summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Spends</h1>
+  <div class="status"><span id="sync">—</span><button class="iconbtn" id="refresh" aria-label="Refresh">↻</button></div>
+</header>
+
+<main>
+  <section class="view on" id="v-overview"></section>
+  <section class="view" id="v-analysis"></section>
+  <section class="view" id="v-txns"></section>
+  <section class="view" id="v-settings"></section>
+</main>
+
+<button class="fab" id="fab" aria-label="Add spend">+</button>
+
+<nav>
+  <button data-v="overview" class="on"><b>◉</b>Overview</button>
+  <button data-v="analysis"><b>▤</b>Analysis</button>
+  <button data-v="txns"><b>≡</b>Transactions</button>
+  <button data-v="settings"><b>⚙</b>Settings</button>
+</nav>
+
+<div class="sheetbg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+// ---------- Storage (guarded) ----------
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+// ---------- Constants ----------
+const CATS = ['Food','Groceries','Shopping','Transport','Fuel','Travel','Bills','Subscriptions','Health','Personal care','Entertainment','Education','Home','Gifts','Other'];
+const CAT_ICON = {Food:'🍽',Groceries:'🛒',Shopping:'🛍',Transport:'🚕',Fuel:'⛽',Travel:'✈️',Bills:'🧾',Subscriptions:'🔁',Health:'💊','Personal care':'💇',Entertainment:'🎬',Education:'📚',Home:'🏠',Gifts:'🎁',Other:'•',Refund:'↩︎',Payment:'✓'};
+const CAT_COL = {Food:'#f97316',Groceries:'#84cc16',Shopping:'#ec4899',Transport:'#eab308',Fuel:'#f59e0b',Travel:'#38bdf8',Bills:'#a78bfa',Subscriptions:'#8b5cf6',Health:'#f43f5e','Personal care':'#e879f9',Entertainment:'#fb7185',Education:'#22d3ee',Home:'#14b8a6',Gifts:'#f472b6',Other:'#64748b',Refund:'#34d399',Payment:'#34d399'};
+const DAY = 86400000;
+
+// ---------- State ----------
+let cfg  = store.get('sm_cfg', {url:'', key:'', secret:'', me:''});
+let data = store.get('sm_data', {txns:[], cards:[], rules:[]});
+let view = 'overview';
+let ui   = {period:'cycle', owner:'All', card:'All', q:'', txFilter:'All'};
+
+// ---------- Helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = (n, dec) => '₹' + Number(n||0).toLocaleString('en-IN', {maximumFractionDigits: dec ?? (Math.abs(n) < 100 ? 2 : 0), minimumFractionDigits: 0});
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const sod = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+const eod = d => { const x = new Date(d); x.setHours(23,59,59,999); return x; };
+const addDays = (d, n) => new Date(new Date(d).getTime() + n * DAY);
+const clampDate = (y, m, d) => new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
+const fmtD = (d, o) => new Date(d).toLocaleDateString('en-IN', o || {day:'numeric', month:'short'});
+const fmtT = d => new Date(d).toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'});
+const tAt = t => new Date(t.txn_at || t.created_at);
+const ok = t => t.status !== 'review';
+const net = t => !ok(t) ? 0 : t.kind === 'refund' ? -Number(t.amount) : t.kind === 'payment' ? 0 : Number(t.amount);
+const sum = arr => arr.reduce((s, t) => s + net(t), 0);
+const inRange = (t, a, b) => { const d = tAt(t); return d >= a && d <= b; };
+const cardName = l4 => (data.cards.find(c => c.last4 === l4) || {}).name || (l4 ? '••' + l4 : 'Cash/other');
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); }
+const owners = () => [...new Set([cfg.me, ...data.cards.map(c => c.holder), ...data.txns.map(t => t.owner)].filter(Boolean))];
+
+// ---------- Billing cycle maths ----------
+function cycleOf(card, ref = new Date()){
+  const sd = Number(card.statement_day) || 1;
+  let stmt = clampDate(ref.getFullYear(), ref.getMonth(), sd);
+  if (ref > eod(stmt)) stmt = clampDate(ref.getFullYear(), ref.getMonth() + 1, sd);
+  const prev = clampDate(stmt.getFullYear(), stmt.getMonth() - 1, sd);
+  return { start: addDays(sod(prev), 1), end: eod(stmt), stmt, due: addDays(sod(stmt), Number(card.due_days) || 20) };
+}
+const prevCycle = (card, c) => cycleOf(card, addDays(c.start, -1));
+const points = (card, txs) => txs.filter(t => t.kind === 'spend' && ok(t)).reduce((s, t) => s + Math.floor(Number(t.amount) / 150) * Number(card.points_per_150 || 0), 0);
+
+function periodRange(p){
+  const now = new Date(), c0 = data.cards[0];
+  if ((p === 'cycle' || p === 'lastcycle') && c0){
+    const c = cycleOf(c0); const r = p === 'cycle' ? c : prevCycle(c0, c);
+    return {a: r.start, b: r.end, label: (p === 'cycle' ? 'This cycle' : 'Last cycle') + ` · ${fmtD(r.start)} – ${fmtD(r.end)}`};
+  }
+  if (p === 'lastmonth'){ const a = new Date(now.getFullYear(), now.getMonth() - 1, 1); return {a, b: eod(new Date(now.getFullYear(), now.getMonth(), 0)), label: fmtD(a, {month:'long', year:'numeric'})}; }
+  if (p === '3m')  return {a: sod(addDays(now, -90)),  b: eod(now), label:'Last 90 days'};
+  if (p === '12m') return {a: sod(addDays(now, -365)), b: eod(now), label:'Last 12 months'};
+  const a = new Date(now.getFullYear(), now.getMonth(), 1);
+  return {a, b: eod(now), label: fmtD(a, {month:'long', year:'numeric'})};
+}
+
+// ---------- API ----------
+async function rpc(fn, args = {}){
+  if (!cfg.url || !cfg.key || !cfg.secret) throw new Error('Not connected — open Settings');
+  const h = {'apikey': cfg.key, 'Content-Type': 'application/json'};
+  if (cfg.key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + cfg.key;
+  const r = await fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, {method:'POST', headers:h, body: JSON.stringify({p_secret: cfg.secret, ...args})});
+  const txt = await r.text();
+  if (!r.ok){ let m = txt; try{ m = JSON.parse(txt).message || txt; }catch(e){} throw new Error(m); }
+  return txt ? JSON.parse(txt) : null;
+}
+let loading = false;
+async function load(silent){
+  if (loading) return; loading = true;
+  $('#sync').textContent = 'Syncing…';
+  try{
+    data = await rpc('get_all');
+    data.txns = data.txns || []; data.cards = data.cards || []; data.rules = data.rules || [];
+    store.set('sm_data', data);
+    $('#sync').textContent = 'Updated ' + fmtT(new Date());
+    render();
+  }catch(e){
+    $('#sync').textContent = 'Offline';
+    if (!silent) toast(e.message);
+  }finally{ loading = false; }
+}
+
+// ---------- Rendering ----------
+function render(){
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  $('#fab').style.display = (view === 'overview' || view === 'txns') ? '' : 'none';
+  if (!cfg.url || !cfg.secret){ if (view !== 'settings'){ view = 'settings'; return render(); } }
+  ({overview: renderOverview, analysis: renderAnalysis, txns: renderTxns, settings: renderSettings})[view]();
+}
+
+function txRow(t){
+  const cat = t.kind === 'refund' ? 'Refund' : t.kind === 'payment' ? 'Payment' : t.category;
+  const col = CAT_COL[cat] || '#64748b';
+  const amt = t.kind === 'spend' ? inr(t.amount) : (t.kind === 'refund' ? '−' : '') + inr(t.amount);
+  const sub = t.status === 'review' ? 'Tap to fix — SMS not recognised'
+    : [cat, cardName(t.card_last4), t.owner, fmtT(tAt(t))].filter(Boolean).join(' · ');
+  return `<div class="tx ${t.status === 'review' ? 'review' : ''}" data-id="${esc(t.id)}">
+    <div class="dot" style="background:${col}22;color:${col}">${CAT_ICON[cat] || '•'}</div>
+    <div class="m"><b>${esc(t.merchant || '—')}</b><span class="small muted">${esc(sub)}</span></div>
+    <div class="a" style="${t.kind !== 'spend' ? 'color:var(--good)' : ''}">${t.status === 'review' ? '<span class="pill warn">Review</span>' : amt}</div></div>`;
+}
+function bindTx(root){ root.querySelectorAll('.tx').forEach(el => el.onclick = () => openEdit(data.txns.find(t => t.id === el.dataset.id))); }
+
+function renderOverview(){
+  const now = new Date(), el = $('#v-overview');
+  const all = data.txns.filter(ok);
+  const mStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  const lmStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const lmSameDay = eod(clampDate(now.getFullYear(), now.getMonth() - 1, now.getDate()));
+  const month = sum(all.filter(t => inRange(t, mStart, eod(now))));
+  const lastToDate = sum(all.filter(t => inRange(t, lmStart, lmSameDay)));
+  const today = sum(all.filter(t => inRange(t, sod(now), eod(now))));
+  const review = data.txns.filter(t => t.status === 'review').length;
+  const diff = month - lastToDate;
+
+  let html = '';
+  if (review) html += `<div class="card" style="border-color:#6b5317" id="goReview"><div class="row"><span>⚠️ ${review} SMS need${review > 1 ? '' : 's'} review</span><span class="pill warn">Fix</span></div></div>`;
+
+  html += `<div class="card"><h2>${fmtD(now, {month:'long'})} · household</h2>
+    <div class="big">${inr(month)}</div>
+    <div class="small ${diff > 0 ? '' : 'muted'}" style="${diff > 0 ? 'color:var(--warn)' : ''}">${lastToDate ? (diff >= 0 ? '▲ ' : '▼ ') + inr(Math.abs(diff)) + ' vs same point last month' : 'No data for last month yet'}</div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="stat"><div class="l">Today</div><div class="v">${inr(today)}</div></div>
+      <div class="stat"><div class="l">Daily average</div><div class="v">${inr(month / now.getDate())}</div></div>
+    </div>
+    ${owners().length > 1 ? '<div style="margin-top:12px">' + owners().map(o => { const v = sum(all.filter(t => t.owner === o && inRange(t, mStart, eod(now)))); return `<div class="hbar"><div class="row"><span>${esc(o)}</span><b>${inr(v)}</b></div><div class="bar"><i style="width:${pct(v, month)}%"></i></div></div>`; }).join('') + '</div>' : ''}
+  </div>`;
+
+  for (const c of data.cards){
+    const cur = cycleOf(c), last = prevCycle(c, cur);
+    const ct = all.filter(t => t.card_last4 === c.last4);
+    const curTx = ct.filter(t => inRange(t, cur.start, cur.end));
+    const spent = sum(curTx);
+    const lastBill = sum(ct.filter(t => inRange(t, last.start, last.end)));
+    const paid = ct.filter(t => t.kind === 'payment' && tAt(t) > last.end).reduce((s, t) => s + Number(t.amount), 0);
+    const elapsed = Math.max(1, Math.ceil((now - cur.start) / DAY)), len = Math.round((cur.end - cur.start) / DAY);
+    const proj = spent / elapsed * len;
+    const lim = Number(c.credit_limit) || 0, util = lim ? spent / lim * 100 : 0;
+    const pts = points(c, curTx);
+    const daysDue = Math.ceil((sod(last.due) - sod(now)) / DAY);
+    const daysStmt = Math.ceil((sod(cur.stmt) - sod(now)) / DAY);
+
+    let bill;
+    if (lastBill <= 0) bill = `<span class="pill">No bill last cycle</span>`;
+    else if (paid >= lastBill * 0.99) bill = `<span class="pill good">Bill ${inr(lastBill)} paid ✓</span>`;
+    else if (daysDue >= 0) bill = `<span class="pill ${daysDue <= 3 ? 'bad' : daysDue <= 7 ? 'warn' : ''}">Bill ~${inr(lastBill - paid)} due ${daysDue === 0 ? 'today' : 'in ' + daysDue + 'd'} (${fmtD(last.due)})</span>`;
+    else bill = `<span class="pill bad">Bill ~${inr(lastBill - paid)} was due ${fmtD(last.due)} — no payment seen</span>`;
+
+    // Fee waiver window
+    let fy = c.fee_year_start ? new Date(c.fee_year_start) : addDays(now, -365);
+    while (addDays(fy, 365) < now) fy = new Date(fy.getFullYear() + 1, fy.getMonth(), fy.getDate());
+    const feeSpent = sum(ct.filter(t => tAt(t) >= fy));
+    const target = Number(c.fee_waiver_target) || 0;
+
+    html += `<div class="card"><div class="row"><h2 style="margin:0">${esc(c.name)} ••${esc(c.last4)}</h2><span class="small muted">${fmtD(cur.start)} – ${fmtD(cur.end)}</span></div>
+      <div class="row" style="margin-top:8px;align-items:flex-end"><div><div class="big">${inr(spent)}</div><div class="small muted">this cycle · statement in ${daysStmt}d</div></div>
+      <div style="text-align:right"><div class="small muted">Projected</div><div class="mid">${inr(proj)}</div></div></div>
+      ${lim ? `<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, util)}%;background:${util > 50 ? 'var(--bad)' : util > 30 ? 'var(--warn)' : 'var(--accent)'}"></i></div>
+      <div class="row small"><span class="muted">Utilisation ${util.toFixed(0)}% of ${inr(lim)}</span><span class="muted">${util > 30 ? 'Keep under 30%' : 'Healthy'}</span></div>` : `<div class="small muted" style="margin-top:8px">Add your credit limit in Settings to track utilisation.</div>`}
+      <div style="margin:12px 0 4px">${bill}</div>
+      <div class="grid3" style="margin-top:10px">
+        <div class="stat"><div class="l">Reward pts</div><div class="v">${pts.toLocaleString('en-IN')}</div></div>
+        <div class="stat"><div class="l">Worth ~</div><div class="v">${inr(pts * Number(c.point_value || 0))}</div></div>
+        <div class="stat"><div class="l">Txns</div><div class="v">${curTx.filter(t => t.kind === 'spend').length}</div></div>
+      </div>
+      ${target ? `<div class="hbar" style="margin-top:12px"><div class="row small"><span class="muted">Annual fee waiver</span><span>${inr(feeSpent)} / ${inr(target)}</span></div><div class="bar"><i style="width:${Math.min(100, pct(feeSpent, target))}%;background:var(--accent2)"></i></div><div class="small muted">${feeSpent >= target ? 'Fee waiver unlocked ✓' : inr(target - feeSpent) + ' more by ' + fmtD(addDays(fy, 365), {day:'numeric', month:'short', year:'numeric'})}</div></div>` : ''}
+    </div>`;
+  }
+
+  const recent = data.txns.filter(ok).slice(0, 6);
+  html += `<div class="card"><div class="row"><h2 style="margin:0">Recent</h2><span class="small muted" id="seeAll">See all ›</span></div>${recent.length ? recent.map(txRow).join('') : '<div class="empty">No transactions yet. Your next card SMS will appear here.</div>'}</div>`;
+  el.innerHTML = html;
+  bindTx(el);
+  const sa = $('#seeAll'); if (sa) sa.onclick = () => { view = 'txns'; render(); };
+  const gr = $('#goReview'); if (gr) gr.onclick = () => { view = 'txns'; ui.txFilter = 'Review'; render(); };
+}
+
+function vbars(items, hiIdx){
+  const max = Math.max(1, ...items.map(i => i.v));
+  return `<div class="vbars">${items.map((i, k) => `<div class="c ${k === hiIdx ? 'hi' : ''}" title="${esc(i.l)}: ${inr(i.v)}"><i style="height:${Math.max(1.5, i.v / max * 100)}%"></i><span>${esc(i.s ?? '')}</span></div>`).join('')}</div>`;
+}
+const normMerch = m => String(m || '').toUpperCase().replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ');
+
+function renderAnalysis(){
+  const el = $('#v-analysis');
+  const R = periodRange(ui.period);
+  const span = R.b - R.a;
+  const filt = t => ok(t) && (ui.owner === 'All' || t.owner === ui.owner) && (ui.card === 'All' || t.card_last4 === ui.card);
+  const txs = data.txns.filter(t => filt(t) && inRange(t, R.a, R.b));
+  const prevTx = data.txns.filter(t => filt(t) && inRange(t, new Date(R.a - span - 1), new Date(R.a - 1)));
+  const spends = txs.filter(t => t.kind === 'spend');
+  const total = sum(txs), prevTotal = sum(prevTx);
+  const refunds = txs.filter(t => t.kind === 'refund').reduce((s, t) => s + Number(t.amount), 0);
+
+  const chips = (arr, key) => `<div class="chips">${arr.map(([v, l]) => `<button class="chip ${ui[key] === v ? 'on' : ''}" data-k="${key}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+  let html = chips([['cycle','This cycle'],['lastcycle','Last cycle'],['month','This month'],['lastmonth','Last month'],['3m','90 days'],['12m','12 months']], 'period');
+  if (owners().length > 1) html += chips([['All','Everyone'], ...owners().map(o => [o, o])], 'owner');
+  if (data.cards.length > 1) html += chips([['All','All cards'], ...data.cards.map(c => [c.last4, c.name])], 'card');
+
+  const chg = prevTotal ? (total - prevTotal) / prevTotal * 100 : null;
+  html += `<div class="card"><h2>${esc(R.label)}</h2><div class="big">${inr(total)}</div>
+    <div class="small muted">${chg === null ? 'No previous period to compare' : (chg >= 0 ? '▲ ' : '▼ ') + Math.abs(chg).toFixed(0) + '% vs previous period (' + inr(prevTotal) + ')'}</div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="stat"><div class="l">Transactions</div><div class="v">${spends.length}</div></div>
+      <div class="stat"><div class="l">Avg ticket</div><div class="v">${inr(spends.length ? spends.reduce((s, t) => s + Number(t.amount), 0) / spends.length : 0)}</div></div>
+      <div class="stat"><div class="l">Refunds</div><div class="v">${inr(refunds)}</div></div>
+    </div></div>`;
+
+  if (!spends.length){ el.innerHTML = html + '<div class="empty">No spends in this period.</div>'; bindChips(el); return; }
+
+  // Categories
+  const byCat = {}, prevCat = {};
+  spends.forEach(t => byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount));
+  prevTx.filter(t => t.kind === 'spend').forEach(t => prevCat[t.category] = (prevCat[t.category] || 0) + Number(t.amount));
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  const spendSum = cats.reduce((s, c) => s + c[1], 0);
+
+  // Insights
+  const ins = [];
+  ins.push(`${CAT_ICON[cats[0][0]] || ''} <b>${esc(cats[0][0])}</b> is your biggest category at ${pct(cats[0][1], spendSum)}% (${inr(cats[0][1])}).`);
+  const moves = Object.keys({...byCat, ...prevCat}).map(k => [k, (byCat[k] || 0) - (prevCat[k] || 0), prevCat[k] || 0]).filter(m => Math.abs(m[1]) >= 500).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  if (moves[0] && prevTotal) ins.push(`${moves[0][1] > 0 ? '📈' : '📉'} <b>${esc(moves[0][0])}</b> ${moves[0][1] > 0 ? 'up' : 'down'} ${inr(Math.abs(moves[0][1]))}${moves[0][2] ? ' (' + Math.round(moves[0][1] / moves[0][2] * 100) + '%)' : ''} vs previous period.`);
+  const wkend = spends.filter(t => [0, 6].includes(tAt(t).getDay())), wkday = spends.filter(t => ![0, 6].includes(tAt(t).getDay()));
+  const days = Math.max(1, Math.round(span / DAY)), wkendDays = Math.max(1, Math.round(days * 2 / 7)), wkdayDays = Math.max(1, days - wkendDays);
+  const we = wkend.reduce((s, t) => s + Number(t.amount), 0) / wkendDays, wd = wkday.reduce((s, t) => s + Number(t.amount), 0) / wkdayDays;
+  if (we && wd) ins.push(`📅 You spend ${we > wd ? (we / wd).toFixed(1) + '× more per day on weekends' : (wd / we).toFixed(1) + '× more per day on weekdays'} (${inr(Math.max(we, wd))}/day).`);
+  const biggest = [...spends].sort((a, b) => b.amount - a.amount)[0];
+  ins.push(`💥 Largest: ${inr(biggest.amount)} at ${esc(biggest.merchant)} on ${fmtD(tAt(biggest))} — ${pct(biggest.amount, spendSum)}% of the period.`);
+  const small = spends.filter(t => t.amount < 500);
+  if (small.length >= 5) ins.push(`☕ ${small.length} small spends under ₹500 added up to ${inr(small.reduce((s, t) => s + Number(t.amount), 0))}.`);
+  html += `<div class="card"><h2>Insights</h2>${ins.map(i => `<div class="insight">${i}</div>`).join('')}</div>`;
+
+  html += `<div class="card"><h2>By category</h2>${cats.map(([k, v]) => `<div class="hbar"><div class="row"><span>${CAT_ICON[k] || '•'} ${esc(k)}</span><span><b>${inr(v)}</b> <span class="muted small">${pct(v, spendSum)}%</span></span></div><div class="bar"><i style="width:${pct(v, cats[0][1])}%;background:${CAT_COL[k] || '#64748b'}"></i></div></div>`).join('')}</div>`;
+
+  // Trend
+  if (days <= 62){
+    const items = []; for (let d = sod(R.a); d <= R.b; d = addDays(d, 1)){ const e = eod(d); items.push({l: fmtD(d), v: spends.filter(t => inRange(t, d, e)).reduce((s, t) => s + Number(t.amount), 0), s: d.getDate() % 5 === 1 ? d.getDate() : ''}); }
+    html += `<div class="card"><h2>Daily spend</h2>${vbars(items, items.length - 1)}</div>`;
+  }
+  // Month over month (always last 6 months)
+  const now = new Date(), mom = [];
+  for (let i = 5; i >= 0; i--){ const a = new Date(now.getFullYear(), now.getMonth() - i, 1), b = eod(new Date(now.getFullYear(), now.getMonth() - i + 1, 0)); mom.push({l: fmtD(a, {month:'short'}), s: fmtD(a, {month:'short'}), v: sum(data.txns.filter(t => filt(t) && inRange(t, a, b)))}); }
+  html += `<div class="card"><h2>Last 6 months</h2>${vbars(mom, 5)}<div class="row small muted"><span>Avg ${inr(mom.slice(0, 5).reduce((s, m) => s + m.v, 0) / 5)}/month (prev 5)</span><span>This month ${inr(mom[5].v)}</span></div></div>`;
+
+  // Merchants
+  const byM = {}; spends.forEach(t => { const k = t.merchant || '—'; byM[k] = byM[k] || {v:0, n:0}; byM[k].v += Number(t.amount); byM[k].n++; });
+  const ms = Object.entries(byM).sort((a, b) => b[1].v - a[1].v).slice(0, 8);
+  html += `<div class="card"><h2>Top merchants</h2>${ms.map(([k, o]) => `<div class="hbar"><div class="row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)} <span class="muted small">×${o.n}</span></span><b>${inr(o.v)}</b></div><div class="bar"><i style="width:${pct(o.v, ms[0][1].v)}%;background:var(--accent2)"></i></div></div>`).join('')}</div>`;
+
+  // Who
+  if (owners().length > 1 && ui.owner === 'All'){
+    const by = {}; spends.forEach(t => by[t.owner || 'Unassigned'] = (by[t.owner || 'Unassigned'] || 0) + Number(t.amount));
+    html += `<div class="card"><h2>Who spent</h2>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="hbar"><div class="row"><span>${esc(k)}</span><span><b>${inr(v)}</b> <span class="muted small">${pct(v, spendSum)}%</span></span></div><div class="bar"><i style="width:${pct(v, spendSum)}%"></i></div></div>`).join('')}</div>`;
+  }
+
+  // Weekday pattern
+  const wdn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wdv = [0,0,0,0,0,0,0];
+  spends.forEach(t => wdv[tAt(t).getDay()] += Number(t.amount));
+  const order = [1,2,3,4,5,6,0];
+  html += `<div class="card"><h2>By weekday</h2>${vbars(order.map(i => ({l: wdn[i], s: wdn[i], v: wdv[i]})), order.indexOf(wdv.indexOf(Math.max(...wdv))))}</div>`;
+
+  // Biggest
+  html += `<div class="card"><h2>Biggest spends</h2>${[...spends].sort((a, b) => b.amount - a.amount).slice(0, 5).map(txRow).join('')}</div>`;
+
+  // Recurring (looks at last 120 days regardless of period)
+  const recentS = data.txns.filter(t => ok(t) && t.kind === 'spend' && tAt(t) > addDays(now, -120) && (ui.owner === 'All' || t.owner === ui.owner));
+  const g = {}; recentS.forEach(t => { const k = normMerch(t.merchant); if (!k) return; (g[k] = g[k] || []).push(t); });
+  const rec = Object.entries(g).map(([k, arr]) => {
+    const months = new Set(arr.map(t => tAt(t).getFullYear() * 12 + tAt(t).getMonth()));
+    const amts = arr.map(t => Number(t.amount)).sort((a, b) => a - b), med = amts[Math.floor(amts.length / 2)];
+    const steady = amts.filter(a => Math.abs(a - med) <= med * 0.15).length >= Math.max(2, amts.length * 0.6);
+    return {k, name: arr[0].merchant, months: months.size, med, steady, last: arr[0]};
+  }).filter(r => r.months >= 2 && r.steady).sort((a, b) => b.med - a.med);
+  if (rec.length) html += `<div class="card"><h2>Recurring & subscriptions</h2>${rec.map(r => `<div class="rule"><span>🔁 ${esc(r.name)}<br><span class="small muted">${r.months} months · last ${fmtD(tAt(r.last))}</span></span><b>${inr(r.med)}/mo</b></div>`).join('')}<div class="small muted" style="margin-top:8px">≈ ${inr(rec.reduce((s, r) => s + r.med, 0))}/month · ${inr(rec.reduce((s, r) => s + r.med, 0) * 12)}/year</div></div>`;
+
+  el.innerHTML = html;
+  bindChips(el); bindTx(el);
+}
+function bindChips(el){ el.querySelectorAll('.chip[data-k]').forEach(b => b.onclick = () => { ui[b.dataset.k] = b.dataset.v; render(); }); }
+
+function renderTxns(){
+  const el = $('#v-txns');
+  const q = ui.q.trim().toLowerCase();
+  let txs = data.txns.filter(t => !q || [t.merchant, t.category, t.owner, t.note, t.card_last4, String(t.amount)].join(' ').toLowerCase().includes(q));
+  if (ui.txFilter === 'Review') txs = txs.filter(t => t.status === 'review');
+  else if (ui.txFilter !== 'All') txs = txs.filter(t => t.owner === ui.txFilter);
+  const review = data.txns.filter(t => t.status === 'review').length;
+
+  let html = `<input id="q" type="search" placeholder="Search merchant, category, amount…" value="${esc(ui.q)}">
+    <div class="chips">${[['All','All'], ...(review ? [['Review', `Review (${review})`]] : []), ...owners().map(o => [o, o])].map(([v, l]) => `<button class="chip ${ui.txFilter === v ? 'on' : ''}" data-f="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+  if (!txs.length) html += '<div class="empty">Nothing here.</div>';
+  const groups = {};
+  txs.forEach(t => { const k = sod(tAt(t)).toISOString(); (groups[k] = groups[k] || []).push(t); });
+  for (const [k, arr] of Object.entries(groups)){
+    html += `<div class="dayh"><span>${fmtD(k, {weekday:'short', day:'numeric', month:'short'})}</span><span>${inr(sum(arr))}</span></div><div class="card" style="padding:4px 12px;margin-top:4px">${arr.map(txRow).join('')}</div>`;
+  }
+  html += `<button class="btn ghost" id="csv" style="margin-top:14px">Export CSV</button>`;
+  el.innerHTML = html;
+  const qi = $('#q'); qi.oninput = () => { ui.q = qi.value; const pos = qi.selectionStart; renderTxns(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+  el.querySelectorAll('.chip[data-f]').forEach(b => b.onclick = () => { ui.txFilter = b.dataset.f; renderTxns(); });
+  bindTx(el);
+  $('#csv').onclick = exportCSV;
+}
+
+function exportCSV(){
+  const cols = ['txn_at','merchant','amount','kind','category','card_last4','owner','note','source'];
+  const rows = [cols.join(',')].concat(data.txns.filter(ok).map(t => cols.map(c => '"' + String(t[c] ?? '').replace(/"/g, '""') + '"').join(',')));
+  const blob = new Blob([rows.join('\n')], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'card-spends.csv'; a.click();
+}
+
+// ---------- Edit / add sheet ----------
+function localDT(d){ const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); }
+function openEdit(t){
+  const isNew = !t;
+  t = t || {amount:'', merchant:'', category:'', owner: cfg.me, card_last4: (data.cards[0] || {}).last4 || '', kind:'spend', txn_at: new Date().toISOString(), note:''};
+  const catOpts = [...new Set([...CATS, t.category].filter(Boolean))];
+  $('#sheet').innerHTML = `<h3>${isNew ? 'Add spend' : t.status === 'review' ? 'Fix transaction' : 'Edit transaction'}</h3>
+    ${t.raw_sms ? `<div class="raw">${esc(t.raw_sms)}</div>` : ''}
+    <label>Amount (₹)</label><input id="e_amt" type="number" inputmode="decimal" step="0.01" value="${esc(t.status === 'review' ? '' : t.amount)}">
+    <label>Merchant</label><input id="e_m" value="${esc(t.merchant === 'Needs review' ? '' : t.merchant)}">
+    <div class="grid2"><div><label>Category</label><select id="e_c">${(isNew ? ['(auto)'] : []).concat(catOpts).map(c => `<option ${c === t.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+    <div><label>Type</label><select id="e_k">${['spend','refund','payment'].map(k => `<option ${k === t.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></div></div>
+    <div class="grid2"><div><label>Card</label><select id="e_card">${data.cards.map(c => `<option value="${esc(c.last4)}" ${c.last4 === t.card_last4 ? 'selected' : ''}>${esc(c.name)} ••${esc(c.last4)}</option>`).join('')}<option value="" ${!t.card_last4 ? 'selected' : ''}>Cash / other</option></select></div>
+    <div><label>Who</label><select id="e_o">${[...new Set([...owners(), t.owner].filter(Boolean))].map(o => `<option ${o === t.owner ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div></div>
+    <label>Date & time</label><input id="e_d" type="datetime-local" value="${localDT(t.txn_at || t.created_at)}">
+    <label>Note</label><input id="e_n" value="${esc(t.note || '')}">
+    ${!isNew ? `<label class="check"><input type="checkbox" id="e_rule"> Always put this merchant in this category</label>` : ''}
+    <div class="btnrow"><button class="btn ghost" id="e_cancel">Cancel</button><button class="btn" id="e_save">Save</button></div>
+    ${!isNew ? `<div class="btnrow"><button class="btn danger" id="e_del">Delete</button></div>` : ''}`;
+  $('#sheetbg').classList.add('on');
+  $('#e_cancel').onclick = closeSheet;
+  $('#e_save').onclick = async () => {
+    const amt = parseFloat($('#e_amt').value); const merch = $('#e_m').value.trim();
+    if (!(amt > 0) || !merch){ toast('Enter amount and merchant'); return; }
+    const cat = $('#e_c').value === '(auto)' ? '' : $('#e_c').value;
+    const body = {id: t.id || '', amount: amt, merchant: merch, category: cat, kind: $('#e_k').value, card_last4: $('#e_card').value, owner: $('#e_o').value, txn_at: new Date($('#e_d').value).toISOString(), note: $('#e_n').value};
+    try{
+      await rpc('save_txn', {p_txn: body});
+      if ($('#e_rule') && $('#e_rule').checked && cat){
+        const pattern = normMerch(merch) || merch;
+        const n = await rpc('save_rule', {p_pattern: pattern, p_category: cat, p_apply: true});
+        toast(`Rule saved · ${n} updated`);
+      } else toast('Saved');
+      closeSheet(); load(true);
+    }catch(e){ toast(e.message); }
+  };
+  const del = $('#e_del');
+  if (del) del.onclick = async () => {
+    if (del.dataset.sure !== '1'){ del.dataset.sure = '1'; del.textContent = 'Tap again to delete'; return; }
+    try{ await rpc('delete_txn', {p_id: t.id}); toast('Deleted'); closeSheet(); load(true); }catch(e){ toast(e.message); }
+  };
+}
+function closeSheet(){ $('#sheetbg').classList.remove('on'); }
+$('#sheetbg').onclick = e => { if (e.target.id === 'sheetbg') closeSheet(); };
+
+// ---------- Settings ----------
+function renderSettings(){
+  const el = $('#v-settings');
+  const connected = cfg.url && cfg.secret;
+  let html = `<div class="card"><h2>Connection</h2>
+    <label>Supabase project URL</label><input id="s_url" placeholder="https://xxxx.supabase.co" value="${esc(cfg.url)}" autocapitalize="off" autocorrect="off">
+    <label>Supabase publishable / anon key</label><input id="s_key" value="${esc(cfg.key)}" autocapitalize="off" autocorrect="off">
+    <label>Household secret</label><input id="s_sec" type="password" value="${esc(cfg.secret)}" autocapitalize="off" autocorrect="off">
+    <label>Your name on this phone</label><input id="s_me" placeholder="e.g. Chaitanya" value="${esc(cfg.me)}">
+    <button class="btn" id="s_save">Save & connect</button>
+    ${connected ? `<div class="btnrow"><button class="btn ghost" id="s_share">Share setup link to other phone</button></div>` : ''}
+  </div>`;
+  if (connected){
+    html += `<div class="card"><h2>Cards</h2>${data.cards.map((c, i) => `<details ${!Number(c.credit_limit) ? 'open' : ''}><summary>${esc(c.name)} ••${esc(c.last4)} ${!Number(c.credit_limit) ? '<span class="pill warn">set limit & dates</span>' : ''}</summary>${cardForm(c, i)}</details>`).join('')}
+      <details><summary>＋ Add another card</summary>${cardForm({last4:'', name:'', holder: cfg.me, credit_limit:0, statement_day:15, due_days:20, points_per_150:0, point_value:0, fee_waiver_target:0}, 'new')}</details></div>`;
+    html += `<div class="card"><h2>Category rules</h2><div class="small muted">If the merchant name contains the text, it gets that category.</div>
+      <div class="grid2" style="margin-top:8px"><input id="r_p" placeholder="e.g. LOOK SALON"><select id="r_c">${CATS.map(c => `<option>${c}</option>`).join('')}</select></div>
+      <button class="btn ghost" id="r_add">Add rule & apply</button>
+      <details style="margin-top:8px"><summary>${data.rules.length} rules</summary>${data.rules.map(r => `<div class="rule"><span>${esc(r.pattern)} → <b>${esc(r.category)}</b></span><button class="x" data-p="${esc(r.pattern)}">×</button></div>`).join('')}</details></div>`;
+  }
+  el.innerHTML = html;
+
+  $('#s_save').onclick = () => {
+    cfg = {url: $('#s_url').value.trim(), key: $('#s_key').value.trim(), secret: $('#s_sec').value.trim(), me: $('#s_me').value.trim()};
+    store.set('sm_cfg', cfg); toast('Saved'); load().then(() => { if (data.cards.length) { view = 'overview'; render(); } });
+  };
+  const sh = $('#s_share');
+  if (sh) sh.onclick = async () => {
+    const link = location.origin + location.pathname + '#setup=' + btoa(JSON.stringify({url: cfg.url, key: cfg.key, secret: cfg.secret}));
+    try{ if (navigator.share) await navigator.share({title:'Spends setup', url: link}); else { await navigator.clipboard.writeText(link); toast('Link copied'); } }catch(e){}
+  };
+  el.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
+    const f = b.closest('.cf'), v = n => f.querySelector(`[name=${n}]`).value.trim();
+    const card = {last4: v('last4'), name: v('name'), holder: v('holder'), credit_limit: +v('credit_limit') || 0, statement_day: +v('statement_day') || 1, due_days: +v('due_days') || 20, points_per_150: +v('points_per_150') || 0, point_value: +v('point_value') || 0, fee_waiver_target: +v('fee_waiver_target') || 0, fee_year_start: v('fee_year_start')};
+    if (!/^\d{4}$/.test(card.last4)){ toast('Last 4 digits only'); return; }
+    try{ await rpc('save_card', {p_card: card}); toast('Card saved'); load(true); }catch(e){ toast(e.message); }
+  });
+  el.querySelectorAll('[data-delcard]').forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== '1'){ b.dataset.sure = '1'; b.textContent = 'Tap again'; return; }
+    try{ await rpc('delete_card', {p_last4: b.dataset.delcard}); load(true); }catch(e){ toast(e.message); }
+  });
+  const ra = $('#r_add');
+  if (ra) ra.onclick = async () => {
+    const p = $('#r_p').value.trim(); if (!p) return;
+    try{ const n = await rpc('save_rule', {p_pattern: p, p_category: $('#r_c').value, p_apply: true}); toast(`Rule added · ${n} updated`); load(true); }catch(e){ toast(e.message); }
+  };
+  el.querySelectorAll('.x[data-p]').forEach(b => b.onclick = async () => { try{ await rpc('delete_rule', {p_pattern: b.dataset.p}); load(true); }catch(e){ toast(e.message); } });
+}
+function cardForm(c, i){
+  const f = (n, l, t = 'text', ph = '') => `<div><label>${l}</label><input name="${n}" type="${t}" ${t === 'number' ? 'inputmode="decimal" step="any"' : ''} placeholder="${ph}" value="${esc(c[n] ?? '')}"></div>`;
+  return `<div class="cf" style="padding:6px 0 10px">
+    <div class="grid2">${f('name', 'Card name')}${f('last4', 'Last 4 digits', 'text', '6074')}</div>
+    <div class="grid2">${f('holder', 'Card holder')}${f('credit_limit', 'Credit limit ₹', 'number')}</div>
+    <div class="grid2">${f('statement_day', 'Statement day (1–31)', 'number')}${f('due_days', 'Days to due date', 'number')}</div>
+    <div class="grid2">${f('points_per_150', 'Points per ₹150', 'number')}${f('point_value', '₹ per point', 'number')}</div>
+    <div class="grid2">${f('fee_waiver_target', 'Fee waiver spend ₹', 'number')}${f('fee_year_start', 'Card year starts', 'date')}</div>
+    <div class="btnrow"><button class="btn" data-save="${i}">Save card</button>${i !== 'new' ? `<button class="btn danger" style="width:auto" data-delcard="${esc(c.last4)}">Remove</button>` : ''}</div></div>`;
+}
+
+// ---------- Wiring ----------
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { view = b.dataset.v; window.scrollTo(0, 0); render(); });
+$('#fab').onclick = () => openEdit(null);
+$('#refresh').onclick = () => load();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(true); });
+setInterval(() => { if (!document.hidden) load(true); }, 60000);
+
+// One-tap setup from a shared link: #setup=<base64>
+if (location.hash.startsWith('#setup=')){
+  try{ const s = JSON.parse(atob(location.hash.slice(7))); cfg = {...cfg, ...s}; store.set('sm_cfg', cfg); toast('Connected — add your name in Settings'); view = 'settings'; }catch(e){}
+  history.replaceState(null, '', location.pathname);
+}
+render();
+if (cfg.url && cfg.secret) load(true);
+</script>
+</body>
+</html>
